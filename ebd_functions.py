@@ -98,45 +98,46 @@ def id_observer_row(row):
 
 ## Get subset of ebd_taxonomy for species data
 
-# client = MongoClient(connString(), tlsCAFile=certifi.where())
+client = MongoClient(connString(), tlsCAFile=certifi.where())
 
-# db = client.ebd_mgmt
-# tax = db.ebd_taxonomy
+db = client.ebd_mgmt
+db_ebd = db.ebd_test_2
+tax = db.ebd_taxonomy
 
-# agg = [
-#     {
-#         "$project": {
-#             "_id": 0,
-#             "PRIMARY_COM_NAME": 1,
-#             "SCI_NAME": 1,
-#             "CATEGORY": 1,
-#             "SPEC4": 1,
-#             "SGCN" : "$WAP.latest.SGCN",
-#             "BCC" : "$USFWS.latest.BCC",
-#             "MBTA" : "$USFWS.latest.MBTA",
-#             # "PIF_HALF_LIFE" : "$PIF.latest.PIF_HALF_LIFE",
-#             "AUDUBON_PRIORITY" : "$AUDUBON.latest.PRIORITY",
-#             "BONC_NC" : "$BONC.latest.NC_SPECIES",
+agg = [
+    {
+        "$project": {
+            "_id": 0,
+            "PRIMARY_COM_NAME": 1,
+            "SCI_NAME": 1,
+            "CATEGORY": 1,
+            "SPEC4": 1,
+            "SGCN" : "$WAP.latest.SGCN",
+            "BCC" : "$USFWS.latest.BCC",
+            "MBTA" : "$USFWS.latest.MBTA",
+            # "PIF_HALF_LIFE" : "$PIF.latest.PIF_HALF_LIFE",
+            "AUDUBON_PRIORITY" : "$AUDUBON.latest.PRIORITY",
+            "BONC_NC" : "$BONC.latest.NC_SPECIES",
 
-#         }
-#     }
-# ]
+        }
+    }
+]
 
-# taxonomy = tax.aggregate(agg)
-# spp = {}
+taxonomy = tax.aggregate(agg)
+spp = {}
 
-# # loop through records, populate dictionary with species information
-# for row in taxonomy:
-#     # print(json.dumps(row))
-#     spp[row["PRIMARY_COM_NAME"]] = row
+# loop through records, populate dictionary with species information
+for row in taxonomy:
+    # print(json.dumps(row))
+    spp[row["PRIMARY_COM_NAME"]] = row
 
-# taxonomy.close()
+taxonomy.close()
 
-# # function to lookup results
-# def get_spp_info(spp_name):
-#     # pass common name, return dictionary of species information
-#     result = {}
-#     if spp_name in spp.keys():
-#         result = spp[spp_name]
+# function to lookup results
+def get_spp_info(spp_name):
+    # pass common name, return dictionary of species information
+    result = {}
+    if spp_name in spp.keys():
+        result = spp[spp_name]
 
-#     return result
+    return result
