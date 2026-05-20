@@ -101,7 +101,8 @@ def id_observer_row(row):
 client = MongoClient(connString(), tlsCAFile=certifi.where())
 
 db = client.ebd_mgmt
-db_ebd = db.ebd_test_2
+db_ebd = db.ebd
+# db_ebd = db.ebd_test2
 tax = db.ebd_taxonomy
 
 agg = [
